@@ -1,5 +1,7 @@
 # Estevan Mora · Portfolio
 
+**Live site: https://poraltic.github.io/portfolio/**
+
 Source for my personal portfolio site: a single, dependency-free page that presents my experience, projects, skills and contact links as a full-stack software engineer (React, Java, Spring Boot, Node.js, AWS).
 
 ## Highlights
@@ -10,6 +12,10 @@ Source for my personal portfolio site: a single, dependency-free page that prese
 - **Responsive and accessible.** Fluid type with `clamp()`, breakpoints at 860px and 640px, semantic landmarks, ARIA labels on diagrams, visible focus outlines, 44px touch targets and `prefers-reduced-motion` support.
 - **Light and dark mode.** Colours are CSS custom properties using `light-dark()`, so the page follows the visitor's system theme.
 - **Copy-to-clipboard contact links** using the async Clipboard API, with a fallback message.
+
+## Deployment
+
+Hosted on GitHub Pages straight from the `main` branch root. Every push to `main` redeploys the site.
 
 ## Run it locally
 
