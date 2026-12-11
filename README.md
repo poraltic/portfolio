@@ -11,6 +11,7 @@ Source for my personal portfolio site: a single, dependency-free page that prese
 - **Data-driven sections.** Experience and skills are rendered from plain JavaScript arrays, so updating the resume means editing data, not markup.
 - **Responsive and accessible.** Fluid type with `clamp()`, breakpoints at 860px and 640px, semantic landmarks, ARIA labels on diagrams, visible focus outlines, 44px touch targets and `prefers-reduced-motion` support.
 - **Light and dark mode.** Colours are CSS custom properties using `light-dark()`, so the page follows the visitor's system theme.
+- **Link previews.** Open Graph and Twitter card tags plus a 1200×630 `og-image.png`, so sharing the URL on LinkedIn, Slack or iMessage shows a proper card. An inline SVG favicon and `theme-color` match the palette.
 - **Copy-to-clipboard contact links** using the async Clipboard API, with a fallback message.
 
 ## Deployment
