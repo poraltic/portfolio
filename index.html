@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* Palette: ink #06222e, ice #dff1f7, hot pink #ff2e7e accent. Type: Space Grotesk display + Inter text. */
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#041820);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3c5a66,#9fc0cc);--card:light-dark(#ffffff,#0a2a37);--line:light-dark(#b9dbe6,#17404f);--deep:#06222e;--ice:#dff1f7;--pink:#ff2e7e;--sky:#7fd3ee}
+/* Palette: ink #06222e, ice #dff1f7, hot pink #ff2e7e accent (decorative); --pink-fill and --pink-text are deeper/lighter pinks that keep text at WCAG AA 4.5:1. Type: Space Grotesk display + Inter text. */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#041820);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3c5a66,#9fc0cc);--card:light-dark(#ffffff,#0a2a37);--line:light-dark(#b9dbe6,#17404f);--deep:#06222e;--ice:#dff1f7;--pink:#ff2e7e;--pink-fill:#d81b60;--pink-text:light-dark(#d81b60,#ff5c97);--sky:#7fd3ee}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -52,7 +52,7 @@ nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-d
 .role{font:500 clamp(20px,2.4vw,28px)/1.25 "Space Grotesk",sans-serif;color:var(--sky);margin-top:14px}
 .lede{max-width:62ch;margin-top:20px;font-size:17px;color:#bcd9e3}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:8px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--pink);background:var(--pink);color:#fff;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:8px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--pink-fill);background:var(--pink-fill);color:#fff;cursor:pointer}
 .btn.ghost{background:transparent;color:inherit;border-color:currentColor}
 .btn:hover{filter:brightness(1.08)}
 .btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
@@ -64,9 +64,9 @@ nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-d
 .st{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
 .node{width:92px;height:92px;border-radius:22px;background:#0d3546;border:2px solid #24617a;display:grid;place-items:center;box-shadow:inset 0 -10px 0 #082b39;position:relative;z-index:1}
 .node svg{width:48px;height:48px}
-.st h3{margin-top:16px;font-size:19px;color:#fff}
+.st .st-t{display:block;margin-top:16px;font:600 19px/1.05 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#fff}
 .st .tech{margin-top:6px;font-size:14px;color:#bcd9e3;max-width:22ch}
-.gate{position:absolute;left:25%;top:35px;transform:translateX(-50%);z-index:2;background:var(--pink);color:#fff;font:600 13px Inter,sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.gate{position:absolute;left:25%;top:35px;transform:translateX(-50%);z-index:2;background:var(--pink-fill);color:#fff;font:600 13px Inter,sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap}
 .sec{display:none}
 .cap{margin-top:28px;font-size:14px;color:#8fb6c4}
 /* about */
@@ -84,7 +84,7 @@ nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-d
 .job .ti{margin-top:6px;color:var(--soft);font-size:15px}
 .job .dt{margin-top:8px;font-weight:600;font-size:15px;white-space:nowrap}
 .job.sub{margin-left:clamp(16px,4vw,48px);border-left:4px solid var(--pink)}
-.job .now{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--pink)}
+.job .now{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--pink-text)}
 .job ul{margin:0;padding-left:20px}
 .job li+li{margin-top:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
@@ -132,7 +132,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .packet{left:-6px;top:0;animation-name:runv}
 @keyframes runv{0%{top:0}45%{top:calc(100% - 16px)}55%{top:calc(100% - 16px)}100%{top:0}}
 .st{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:18px;text-align:left;align-items:center}
-.st h3{margin-top:0;grid-column:2}
+.st .st-t{margin-top:0;grid-column:2}
 .st .node{grid-row:1/3}
 .st .tech{grid-column:2;margin-top:2px;max-width:none}
 .gate{display:none}
@@ -176,22 +176,22 @@ nav ul{gap:0 14px}
       <span class="gate">JWT · OAuth 2.0</span>
       <div class="st">
         <div class="node"><svg viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="38" height="30" rx="4" stroke="#7fd3ee"/><path d="M5 17h38" stroke="#7fd3ee"/><circle cx="11" cy="13" r="1.4" fill="#ff2e7e" stroke="none"/><path d="M14 25l-4 4 4 4M34 25l4 4-4 4M27 23l-6 12" stroke="#dff1f7"/></svg></div>
-        <h3>Browser</h3>
+        <strong class="st-t">Browser</strong>
         <p class="tech">React, TypeScript, responsive UI</p>
       </div>
       <div class="st">
         <div class="node"><svg viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="7" width="32" height="10" rx="3" stroke="#7fd3ee"/><rect x="8" y="19" width="32" height="10" rx="3" stroke="#7fd3ee"/><rect x="8" y="31" width="32" height="10" rx="3" stroke="#7fd3ee"/><path d="M14 12h4M14 24h4M14 36h4" stroke="#ff2e7e"/><path d="M30 12h4M30 24h4M30 36h4" stroke="#dff1f7"/></svg></div>
-        <h3>API</h3>
+        <strong class="st-t">API</strong>
         <p class="tech">Node.js, Java 17, Spring Boot, REST and SOAP<span class="sec">, secured with JWT and OAuth 2.0</span></p>
       </div>
       <div class="st">
         <div class="node"><svg viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 5L13 27h10l-3 16 15-23H25z" stroke="#7fd3ee"/><path d="M6 38h6M36 38h6M6 10h6" stroke="#ff2e7e"/></svg></div>
-        <h3>Events</h3>
+        <strong class="st-t">Events</strong>
         <p class="tech">AWS Lambda, SQS, SNS, Step Functions</p>
       </div>
       <div class="st">
         <div class="node"><svg viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="11" rx="15" ry="5" stroke="#7fd3ee"/><path d="M9 11v26c0 3 7 5 15 5s15-2 15-5V11" stroke="#7fd3ee"/><path d="M9 20c0 3 7 5 15 5s15-2 15-5M9 29c0 3 7 5 15 5s15-2 15-5" stroke="#dff1f7"/><circle cx="33" cy="22" r="1.6" fill="#ff2e7e" stroke="none"/></svg></div>
-        <h3>Data</h3>
+        <strong class="st-t">Data</strong>
         <p class="tech">SQL databases, DynamoDB</p>
       </div>
     </div>
@@ -199,6 +199,7 @@ nav ul{gap:0 14px}
   </div>
 </header>
 
+<main>
 <section id="about" class="band">
   <div class="wrap about">
     <div>
@@ -278,6 +279,7 @@ nav ul{gap:0 14px}
     </ul>
   </div>
 </section>
+</main>
 
 <footer class="band" style="padding-block:20px">
   <div class="wrap"><span>Estevan Mora · Full-Stack Software Engineer · Lodi, CA</span><a href="#top">Back to top</a></div>
