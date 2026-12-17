@@ -18,6 +18,9 @@ Source for my personal portfolio site: a single, dependency-free page that prese
 
 Hosted on GitHub Pages straight from the `main` branch root. Every push to `main` redeploys the site.
 
+- `404.html` is GitHub Pages' not-found page, styled to match the site, with links back to the portfolio and contact section.
+- `robots.txt` and `sitemap.xml` point search engines at the canonical URL.
+
 ## Run it locally
 
 Open `index.html` in a browser, or serve the folder:
