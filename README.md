@@ -27,6 +27,15 @@ python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
+## Checks
+
+Every pull request runs `.github/workflows/checks.yml`:
+
+- **Validate HTML** with [html-validate](https://html-validate.org) (rules in `.htmlvalidate.json`)
+- **Check links** in the pages and this README with [lychee](https://lychee.cli.rs), so a broken project or contact link is caught before it goes live
+
+Run the HTML check locally with `npx html-validate "*.html"`.
+
 ## Featured project
 
 [Destiny Comp Tracker](https://github.com/poraltic/DestinyCompTracker): a React 19 + Vite app on the Bungie API that shows a Destiny 2 player's recent competitive matches and every player's rank. [Live site](https://poraltic.github.io/DestinyCompTracker/).
