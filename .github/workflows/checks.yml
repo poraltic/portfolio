@@ -1,0 +1,43 @@
+# Checks every pull request before it reaches main, which GitHub Pages
+# publishes as soon as it changes.
+name: Checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  html:
+    name: Validate HTML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      # Rules live in .htmlvalidate.json.
+      - run: npx --yes html-validate@9 "*.html"
+
+  links:
+    name: Check links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links in the site and README
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # LinkedIn answers bots with HTTP 999, so it can't be checked automatically.
+          args: >-
+            --no-progress
+            --exclude-path .git
+            --exclude 'linkedin\.com'
+            --accept '200..=299,403,429'
+            './*.html' README.md
+          fail: true
