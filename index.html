@@ -19,9 +19,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Estevan Mora, Full-Stack Software Engineer, with a diagram of the browser, API, events and data stack.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<!-- Self-hosted fonts (SIL OFL, see fonts/): no third-party requests, preloaded so text renders in its real face sooner. -->
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Palette: ink #06222e, ice #dff1f7, hot pink #ff2e7e accent. Type: Space Grotesk display + Inter text. */
 :root{color-scheme:light dark;--bg:light-dark(#dff1f7,#041820);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3c5a66,#9fc0cc);--card:light-dark(#ffffff,#0a2a37);--line:light-dark(#b9dbe6,#17404f);--deep:#06222e;--ice:#dff1f7;--pink:#ff2e7e;--sky:#7fd3ee}
@@ -144,6 +144,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 nav ul{gap:0 14px}
 }
 @media(prefers-reduced-motion:reduce){.packet{animation:none}html{scroll-behavior:auto}}
+/* Variable fonts, Latin subset: one file per family covers every weight used. */
+@font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/space-grotesk-latin.woff2) format("woff2")}
 </style>
 </head>
 <body>
