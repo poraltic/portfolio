@@ -126,6 +126,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .about,.contact,.proj{grid-template-columns:minmax(0,1fr)}
 .job{grid-template-columns:minmax(0,1fr);gap:14px}
 }
+/* print: a clean, ink-light copy for recruiters who print or save as PDF */
+@media print{
+:root{color-scheme:light}
+@page{margin:14mm}
+body{background:#fff;color:#000;font-size:11pt}
+.dark,nav,footer,.chain,.links li{background:none;color:#000}
+nav,header .cta,.stack,.cap,.copy-b,footer a[href="#top"]{display:none}
+.band{padding:10pt 0!important}
+.lede,.role,.links .k,.chain span,.chain h4,footer{color:#333}
+.fact,.job,.proj,.chain,.links li{border-color:#999;box-shadow:none}
+.fact,.srow,.links li,.chain,.job li,.proj li{break-inside:avoid}
+.job,.proj{padding:10pt 12pt}
+h2,h3{break-after:avoid}
+.proj a[href^="http"]::after{content:" (" attr(href) ")";font-weight:400;font-size:9pt}
+.btn{min-height:0;padding:0;border:0;background:none;color:#000;text-decoration:underline}
+}
 @media(max-width:640px){
 .stack{grid-template-columns:minmax(0,1fr);gap:22px;padding-left:4px}
 .rail{left:48px;right:auto;top:46px;bottom:46px;width:4px;height:auto;background:linear-gradient(180deg,#1d5b70,var(--sky))}
