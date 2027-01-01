@@ -2,6 +2,13 @@
 
 **Live site: https://poraltic.github.io/portfolio/**
 
+![Hero section: name, role, call-to-action buttons and the animated browser, API, events and data diagram](docs/screenshot-desktop.png)
+
+<p>
+  <img src="docs/screenshot-themes.png" alt="Projects section in light mode and dark mode, side by side" width="68%">
+  <img src="docs/screenshot-mobile.png" alt="The hero on a phone, with the diagram stacked vertically" width="28%">
+</p>
+
 Source for my personal portfolio site: a single, dependency-free page that presents my experience, projects, skills and contact links as a full-stack software engineer (React, Java, Spring Boot, Node.js, AWS).
 
 ## Highlights
